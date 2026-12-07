@@ -31,3 +31,11 @@ I learned that realloc can make an existing heap array larger while keeping its 
 
 Git Evidence
 
+git status:
+On branch main
+nothing to commit, working tree clean
+
+git log --oneline:
+8fbbed3 Add station header and gitignore
+31872fa Add growing station log demo and notes
+6ffbf25 Implement realloc and append helpers
