@@ -1,0 +1,11 @@
+**How I used AI:**
+
+I used AI for some help with this assignment, mainly to understand realloc, how to grow a dynamically allocated array, and how to safely handle memory allocation failures. I also used it for examples and help organizing my code and written explanations.
+
+**My own work and understanding:**
+
+I reviewed the code and explanations, worked through the examples, and tested the program by compiling and running it. I used the output to check that the old readings were preserved and that the array grew correctly.
+
+**My critique of the AI assistance:**
+
+The explanations were helpful for understanding realloc and memory ownership. I still needed to review the material and test the code myself to make sure I understood it and that it followed the assignment requirements.

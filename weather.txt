@@ -1,0 +1,33 @@
+Part A - Basic Questions
+
+1. Writing log = realloc(log, new_bytes) is dangerous because realloc can return NULL if it fails. If that happens, the original pointer is lost and the allocated memory can no longer be accessed through it.
+
+2. After a successful realloc, the memory block might have moved. I should use the pointer returned by realloc and not assume the old address is still valid.
+
+3. A memory leak happens when allocated memory is not freed. Use-after-free happens when a program accesses memory after it has been freed. Double-free happens when the same memory is freed more than once.
+
+Part B - Hand Trace
+
+Start with a 3-element log at address A.
+
+If grow_log succeeds and moves the block to address B:
+- The log pointer should now store address B.
+- Reading through address A is not safe because the old allocation may have been released.
+- free should be called once using the current pointer at B.
+
+Part B - Basic Questions
+
+4. After free_log(&log), accessing log[0] is undefined behavior because the memory has already been released. The pointer is set to NULL, so it should not be used to access the old readings.
+
+5. calloc is a better first allocation when I need all the new values to start at zero. realloc is useful when I already have an array and want to make it larger while keeping the existing readings.
+
+Part C - Git Question
+
+1. Committing a working make_log and print_log before adding realloc gives me a saved version that I know works. It also makes it easier to find problems if the new code causes something to stop working.
+
+What I Learned
+
+I learned that realloc can make an existing heap array larger while keeping its old values. It can also move the memory to a new address, so I should save its result in a temporary pointer. If realloc fails, the original pointer is still valid. I also learned to update the pointer after a successful grow and free the memory when I am finished.
+
+Git Evidence
+
